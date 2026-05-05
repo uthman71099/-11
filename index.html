@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكورس الهندسي الشامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Changa:wght@700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='#334155' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .track-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .track-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to left, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .software-icon-wrapper {
+            @apply flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 border-2 border-white shadow-sm mb-2;
+        }
+
+        .software-icon {
+            @apply text-3xl;
+        }
+
+        .kufi-square {
+            font-family: 'Changa', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .autocad-color { @apply text-red-600; }
+        .max-color { @apply text-teal-600; }
+        .sketchup-color { @apply text-red-500; }
+        .vray-color { @apply text-orange-500; }
+        .photoshop-color { @apply text-blue-600; }
+        .ai-color { @apply text-purple-600; }
+        .vr-color { @apply text-indigo-600; }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-amber-500 text-slate-900 font-bold py-2 px-4 text-center text-sm md:text-base flex flex-col md:flex-row justify-center items-center gap-2 md:gap-6 z-50 relative shadow-md">
+        <span><i class="fas fa-video mr-2"></i> متاح التدريب: <strong>حضوري</strong> أو <strong>أونلاين</strong></span>
+        <span class="hidden md:inline">|</span>
+        <a href="https://wa.me/9647737594034" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
+            <i class="fab fa-whatsapp text-lg"></i> للاستفسار والاشتراك: 07737594034
+        </a>
+    </div>
+
+    <!-- Header / Hero Section -->
+    <header class="hero-pattern text-white pt-16 pb-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 to-slate-900/40 z-0"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="w-full md:w-1/2 text-center md:text-right space-y-6">
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-black leading-tight">
+                        الكورس <br>
+                        <span class="gradient-text">الهندسي الشامل</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-400 mt-2">
+                        تعلم على يد نخبة من مهندسي العمارة
+                    </h2>
+                    <h3 class="text-lg md:text-xl font-light text-slate-300 mt-1">
+                        اكتشف سر سنوات من الخبرة في المشاريع الكبيرة
+                    </h3>
+                    
+                    <div class="pt-6 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#levels" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-8 rounded-lg shadow-lg transition-colors inline-block text-center">
+                            استكشف مسارات الكورس
+                            <i class="fas fa-arrow-down mr-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-700/50">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000&auto=format&fit=crop" alt="مخططات معمارية وتنفيذ" class="w-full h-[350px] object-cover opacity-90 hover:opacity-100 transition-opacity duration-500">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Logistics Bar (Floats over header border) -->
+    <div class="container mx-auto px-4 relative z-20 -mt-12 mb-12">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 grid grid-cols-2 lg:grid-cols-5 md:grid-cols-3 gap-6 text-center divide-x divide-x-reverse divide-slate-100">
+            
+            <!-- Start Date -->
+            <div class="space-y-2 relative">
+                <span class="absolute -top-6 right-1/2 transform translate-x-1/2 bg-red-500 text-white text-[11px] font-bold px-3 py-0.5 rounded-full animate-pulse shadow-md whitespace-nowrap">احجز مقعدك الآن</span>
+                <i class="fas fa-calendar-check text-3xl text-indigo-500"></i>
+                <h4 class="font-bold text-slate-800">موعد الانطلاق</h4>
+                <p class="text-sm font-black text-indigo-600">يوم 1 / شهر 7</p>
+            </div>
+
+            <div class="space-y-2">
+                <i class="fas fa-layer-group text-3xl text-blue-500"></i>
+                <h4 class="font-bold text-slate-800">هيكل الكورس</h4>
+                <p class="text-sm text-slate-600">كل مستوى 15 محاضرة</p>
+            </div>
+            
+            <div class="space-y-2">
+                <i class="fas fa-clock text-3xl text-amber-500"></i>
+                <h4 class="font-bold text-slate-800">مدة المحاضرة</h4>
+                <p class="text-sm text-slate-600">ساعتين كاملتين (2 Hours)</p>
+            </div>
+            
+            <div class="space-y-2">
+                <i class="fas fa-calendar-alt text-3xl text-green-500"></i>
+                <h4 class="font-bold text-slate-800">الجدول الأسبوعي</h4>
+                <p class="text-sm text-slate-600">3 محاضرات في الأسبوع</p>
+            </div>
+            
+            <div class="space-y-2">
+                <i class="fas fa-map-marker-alt text-3xl text-red-500"></i>
+                <h4 class="font-bold text-slate-800">الموقع (للحضوري)</h4>
+                <p class="text-[11px] text-slate-600 leading-tight mb-1">بغداد - الجادرية - شركة نِتاج</p>
+                <a href="https://maps.app.goo.gl/3A5u8g8Q9m1vE5N97" target="_blank" class="text-[11px] text-blue-600 hover:underline font-bold inline-block">79PH+3P6 مركز نتاج <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Audience & Assessment -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-slate-800 border-r-4 border-amber-500 pr-4">لمن هذا الكورس؟</h2>
+                    <ul class="space-y-4 text-lg text-slate-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-amber-500 mt-1 ml-3 text-xl"></i>
+                            <span><strong>المهندسين</strong> (طلاب وخريجين).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-amber-500 mt-1 ml-3 text-xl"></i>
+                            <span><strong>مهندسو ومصممو الديكور الداخلي</strong> (Interior Design).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-amber-500 mt-1 ml-3 text-xl"></i>
+                            <span>كل من يرغب ببناء خبرة قوية ويكون جاهز لتحديات سوق العمل.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full -z-10 opacity-50"></div>
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">اختر مسارك أو دعنا نساعدك!</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        مرونة تامة في التسجيل؛ يمكنك <strong>اختيار المسار أو المستوى</strong> الذي تراه مناسباً لخبرتك الحالية والانضمام إليه مباشرة. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed font-semibold">
+                        أو بدلاً من ذلك، يمكنك الخضوع لـ <span class="text-blue-600">"اختبار تحديد مستوى"</span> (نظري وعملي سريع) لنوجهك بدقة نحو المرحلة التي تضمن لك أقصى استفادة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Tracks -->
+    <section id="levels" class="py-16 bg-slate-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">تفاصيل الكورس الهندسي الشامل</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">مسارات متكاملة تأخذ بيدك من الفكرة المبدئية إلى قيادة المشاريع على أرض الواقع.</p>
+            </div>
+
+            <!-- Discount Banners -->
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl p-6 shadow-lg text-center transform hover:-translate-y-1 transition-transform duration-300">
+                    <h3 class="text-2xl font-extrabold text-white flex items-center justify-center gap-3">
+                        <i class="fas fa-star text-yellow-200"></i> خصم الباقة الشاملة
+                    </h3>
+                    <p class="text-white text-lg font-semibold mt-2">
+                        خصم <span class="bg-white text-orange-600 px-3 py-1 rounded-full font-black mx-1 text-xl">100$</span> إذا تم التسجيل في كل مستويات الكورس.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl p-6 shadow-lg text-center transform hover:-translate-y-1 transition-transform duration-300">
+                    <h3 class="text-2xl font-extrabold text-white flex items-center justify-center gap-3">
+                        <i class="fas fa-users text-blue-200"></i> خصم المجموعات
+                    </h3>
+                    <p class="text-white text-lg font-semibold mt-2">
+                        خصم <span class="bg-white text-blue-600 px-3 py-1 rounded-full font-black mx-1 text-xl">15%</span> لكل شخص إذا تم التسجيل كمجموعة (5 أشخاص فأكثر).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tracks Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+                
+                <!-- Level 1 (Merged) -->
+                <div class="track-card col-span-1 xl:col-span-6 bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-blue-100 relative flex flex-col">
+                    <div class="absolute top-0 right-0 w-full h-2 bg-gradient-to-r from-blue-600 to-cyan-400"></div>
+                    
+                    <div class="p-8 pb-4 border-b border-slate-100 bg-slate-50">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block">المستوى الأول (أساس + متقدم)</span>
+                        <h3 class="text-3xl font-black text-slate-800 mb-2">التصميم والإظهار المعماري الشامل</h3>
+                        <p class="text-slate-600 text-sm">هذا المستوى يدمج مرحلتي التأسيس والإظهار ليصنع منك مصمماً محترفاً قادراً على تحويل الفكرة من سكتش إلى لقطات واقعية ساحرة.</p>
+                    </div>
+
+                    <div class="p-6 flex-grow flex flex-col">
+                        <ul class="space-y-4 text-slate-700 text-[15px] mb-6 flex-grow">
+                            <li><i class="fas fa-check-square text-blue-500 ml-2"></i><strong>احترف دراسة الموقع (Site Analysis):</strong> وتحليل العوامل المؤثرة بدقة.</li>
+                            <li><i class="fas fa-check-square text-blue-500 ml-2"></i><strong>احترف مبادئ التصميم:</strong> الأفكار، والتكوينات المعمارية.</li>
+                            <li><i class="fas fa-check-square text-blue-500 ml-2"></i><strong>احترف التوزيع الوظيفي:</strong> للفراغات على المستوى الثنائي الأبعاد (2D).</li>
+                            
+                            <!-- Software Icons Section -->
+                            <li class="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4">
+                                <h4 class="font-bold text-slate-800 mb-4 text-center border-b border-slate-200 pb-2">برامج المستوى الأول (من الصفر للاحتراف)</h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+                                    
+                                    <!-- AutoCAD -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="software-icon-wrapper"><i class="fas fa-drafting-compass software-icon autocad-color"></i></div>
+                                        <span class="font-bold">AutoCAD</span>
+                                        <span class="text-xs text-slate-500">المخططات التنفيذية 2D</span>
+                                    </div>
+                                    
+                                    <!-- 3ds Max & SketchUp & V-Ray -->
+                                    <div class="flex flex-col items-center col-span-1 md:col-span-2">
+                                        <div class="flex justify-center gap-2 mb-2">
+                                            <div class="software-icon-wrapper w-12 h-12"><i class="fas fa-cube software-icon max-color text-xl"></i></div>
+                                            <div class="software-icon-wrapper w-12 h-12"><i class="fas fa-pencil-ruler software-icon sketchup-color text-xl"></i></div>
+                                            <div class="software-icon-wrapper w-12 h-12"><i class="fas fa-lightbulb software-icon vray-color text-xl"></i></div>
+                                        </div>
+                                        <span class="font-bold">3ds Max + SketchUp + Rendering</span>
+                                        <span class="text-xs text-slate-500">النمذجة ثلاثية الأبعاد والإظهار الواقعي</span>
+                                    </div>
+                                    
+                                    <!-- Photoshop & AI -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="flex justify-center gap-2 mb-2">
+                                            <div class="software-icon-wrapper w-12 h-12"><i class="fas fa-image software-icon photoshop-color text-xl"></i></div>
+                                            <div class="software-icon-wrapper w-12 h-12"><i class="fas fa-robot software-icon ai-color text-xl"></i></div>
+                                        </div>
+                                        <span class="font-bold">Photoshop + AI Tools</span>
+                                        <span class="text-xs text-slate-500">التعديل البعدي وإنشاء الصور والفيديو</span>
+                                    </div>
+
+                                </div>
+                            </li>
+
+                            <li><i class="fas fa-vr-cardboard text-purple-600 ml-2"></i><strong>احترف لقطات وتجول الواقع الافتراضي (VR):</strong> لتتمكن من تقديم تجربة معمارية غامرة ومبهرة لعملائك.</li>
+                        </ul>
+                        
+                        <!-- Competition Badge -->
+                        <div class="bg-gradient-to-r from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200 text-sm leading-relaxed mb-6">
+                            <div class="font-bold text-slate-800 mb-1"><i class="fas fa-trophy text-amber-500 ml-2 text-lg"></i>مسابقة تصميم حصرية ومكافأة تميز!</div>
+                            <p class="text-slate-600">عند إنهاء هذا المستوى، سيتم عمل مسابقة لتصميم مبنى في بغداد. <strong>التصميم الفائز سيتم اعتماده للتنفيذ</strong>، وسيحصل المصمم على كتاب شكر وشهادة تميز.</p>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="border-t border-slate-100 pt-6">
+                            <h4 class="text-center font-bold text-slate-700 mb-3">أسعار المستوى الأول:</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-center">
+                                    <span class="block text-sm text-slate-500 mb-1">الاشتراك الحضوري</span>
+                                    <span class="text-3xl font-black text-slate-800">$300</span>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-center relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] px-2 py-1 rounded-bl-lg font-bold">خصم 50%</div>
+                                    <span class="block text-sm text-blue-700 mb-1">الاشتراك الأونلاين</span>
+                                    <span class="text-3xl font-black text-blue-700">$150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 2 (Advanced) -->
+                <div class="track-card col-span-1 xl:col-span-6 bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-red-100 relative flex flex-col">
+                    <div class="absolute top-0 right-0 w-full h-2 bg-gradient-to-r from-red-600 to-rose-400"></div>
+                    
+                    <div class="p-8 pb-4 border-b border-slate-100 bg-slate-50">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block">المستوى المتقدم</span>
+                                <h3 class="text-3xl font-black text-slate-800"><i class="fas fa-hard-hat text-red-500 ml-2"></i>مسار الإدارة والتنفيذ</h3>
+                            </div>
+                        </div>
+                        <p class="text-slate-600">من الشاشة إلى أرض الواقع.. هذا المسار يؤهلك لتكون مدير مشروع متكامل، قادر على إدارة التصميم والتنفيذ في الموقع باحترافية تامة.</p>
+                    </div>
+
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 text-slate-700 flex-grow text-[13px] leading-relaxed mb-6">
+                            <!-- Column 1 -->
+                            <ul class="space-y-3">
+                                <li><strong class="text-red-600 border-b border-red-100 pb-1 block mb-1">احترف المواد والإنهاءات المعمارية:</strong>
+                                    <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1">
+                                        <li><strong>الجدران والسقوف:</strong> القواطع، الجبسوم بورد، السقوف الثانوية، العزل... الخ.</li>
+                                        <li><strong>الأصباغ:</strong> أنواعها، استخداماتها، وطرق معالجة الرطوبة... الخ.</li>
+                                        <li><strong>المواد المختلفة:</strong> الحجر، الخشب، المرمر، والبدائل الحديثة... الخ.</li>
+                                        <li><strong>الزجاج والواجهات:</strong> السيكوريت، الكيرتن وول (Curtain Wall)... الخ.</li>
+                                    </ul>
+                                </li>
+                                <li><strong class="text-red-600 border-b border-red-100 pb-1 block mb-1">احترف الأنظمة والمخططات (MEP):</strong>
+                                    <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1">
+                                        <li><strong>التكييف:</strong> أنواعه، حساب الاحتياج لكل مساحة، وتنسيقه مع السقوف... الخ.</li>
+                                        <li><strong>الإنارة:</strong> أنواعها، توزيعها، وقراءة مخططاتها التفصيلية... الخ.</li>
+                                        <li><strong>الصحيات:</strong> أنظمة الأنابيب، التأسيسات، والعزل المائي... الخ.</li>
+                                        <li><strong>مخططات:</strong> مخططات الكاميرات، الداتا، والكهرباء... الخ.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <!-- Column 2 -->
+                            <ul class="space-y-3">
+                                <li><strong class="text-red-600 border-b border-red-100 pb-1 block mb-1">احترف الإدارة، العقود، والكميات:</strong>
+                                    <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1">
+                                        <li><strong>حساب الكميات:</strong> تدريب على Excel مع تسليم <strong>جدول جاهز واحترافي</strong>.</li>
+                                        <li><strong>صياغة العقود:</strong> عمل عقد محكم لضمان حقوقك المادية.</li>
+                                        <li><strong>إدارة الدفعات:</strong> شرح طرق الدفع في المشاريع.</li>
+                                        <li><strong>التسعير الذكي:</strong> كيف تسعر وتنافس في السوق بربحية واضحة.</li>
+                                    </ul>
+                                </li>
+                                <li><strong class="text-red-600 border-b border-red-100 pb-1 block mb-1">احترف الاستلام الميداني:</strong>
+                                    <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1">
+                                        <li>معايير استلام الأعمال من المقاولين والعمال خطوة بخطوة.</li>
+                                        <li>دراسة <strong>أخطاء التنفيذ الشائعة</strong> وكيفية تجنبها.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <!-- Full width special point -->
+                            <div class="col-span-1 md:col-span-2 mt-2 bg-red-50 p-3 rounded-lg border border-red-100 flex items-start">
+                                <i class="fas fa-map-marked-alt text-red-600 mt-1 ml-2 text-lg"></i>
+                                <span class="text-[12px] text-slate-700 leading-relaxed"><strong>زيارات ميدانية حية:</strong> النزول لمشاريع قيد الإنشاء لربط الشرح النظري بالواقع العملي واكتساب ثقة المهندس المنفذ في أرض الموقع.</span>
+                            </div>
+                        </div>
+
+                        <!-- Level Qualification Note -->
+                        <div class="text-center text-green-700 font-bold bg-green-50 py-2 rounded-lg mb-6 border border-green-200">
+                            <i class="fas fa-briefcase ml-2"></i> هذا المستوى سوف يؤهلك لسوق العمل وتنفيذ وإدارة المشاريع بشكل كامل.
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="border-t border-slate-100 pt-6">
+                            <h4 class="text-center font-bold text-slate-700 mb-3">أسعار المستوى المتقدم:</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-center">
+                                    <span class="block text-sm text-slate-500 mb-1">الاشتراك الحضوري</span>
+                                    <span class="text-3xl font-black text-slate-800">$300</span>
+                                </div>
+                                <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-center relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 bg-red-500 text-white text-[10px] px-2 py-1 rounded-bl-lg font-bold">توفير 100$</div>
+                                    <span class="block text-sm text-red-700 mb-1">الاشتراك الأونلاين</span>
+                                    <span class="text-3xl font-black text-red-700">$200</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section class="py-16 bg-white border-t border-slate-200">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">تعرف على مدربيك</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">نخبة من المهندسين أصحاب الخبرة الميدانية والتصميمية الواسعة في كبرى المشاريع.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Eng Othman -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <div class="w-32 h-32 bg-slate-900 text-amber-500 flex items-center justify-center shrink-0 border-4 border-amber-500 shadow-lg rounded-xl kufi-square">
+                        <span class="text-3xl text-center leading-tight">عثمان<br>نبيل</span>
+                    </div>
+                    <div class="text-center md:text-right flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">المهندس عثمان نبيل</h3>
+                        <p class="text-amber-600 font-semibold mb-3 text-sm">مهندس معماري ومدير مشاريع</p>
+                        <div class="text-slate-600 text-sm leading-relaxed space-y-2">
+                            <p>خريج <strong>بمرتبة الامتياز</strong> ومن أوائل الجامعة المستنصرية. يمتلك خبرة عملية مكثفة كمدير مشاريع ومهندس معماري، أشرف وصمم ونفّذ خلالها سلسلة من أضخم المشاريع المعمارية في العراق.</p>
+                            <ul class="list-disc list-inside text-slate-700 text-[13px] space-y-1">
+                                <li><strong>مشاريع مصرفية سيادية:</strong> اعمال تصميم مع المصرف العراقي للتجارة (TBI) و المصرف الصناعي، العقاري، الزراعي، وعدة مصارف اهلية.</li>
+                                <li><strong>مشاريع تجارية وفندقية كبرى:</strong> مدير مشروع وتصاميم في (The V Hotel) الجادرية، تصميم أكبر مركز ألعاب في العراق (The Matrix)، و(Dose Cafe)و مكتبة الربيعي مول العراق والعديد من المشاريع الاخرى مع وكالات عالمية.</li>
+                                <li><strong>إنجازات وطنية:</strong> فاز مع زملائه بالمركز الأول لتصميم مبنى الاتحاد العراقي لكرة القدم (مسابقة وزارة الشباب والرياضة).</li>
+                                <li><strong>مشاريع متنوعة:</strong> تصميم العديد من المراكز الصحية والمدارس والمكاتب الخاصة.</li>
+                            </ul>
+                            <p class="text-green-700 font-bold mt-2"><i class="fas fa-star text-amber-500 ml-1"></i> عصارة خبرة هذه المشاريع العملاقة سيضعها بين يديك لتكون جاهزاً بقوة لتحديات سوق العمل!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eng Aya -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <div class="w-32 h-32 bg-slate-900 text-amber-500 flex items-center justify-center shrink-0 border-4 border-amber-500 shadow-lg rounded-xl kufi-square">
+                        <span class="text-3xl text-center leading-tight">آية<br>محمد</span>
+                    </div>
+                    <div class="text-center md:text-right flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">المهندسة آية محمد</h3>
+                        <p class="text-amber-600 font-semibold mb-3 text-sm">مهندسة معمارية ومصممة محترفة</p>
+                        <div class="text-slate-600 text-sm leading-relaxed space-y-2">
+                            <p>خريجة <strong>جامعة النهرين</strong> العريقة، تمتلك مسيرة مهنية غنية وخبرة واسعة كمصممة رئيسية في أعرق المكاتب الهندسية وشركات المقاولات الكبرى (مثل شركة مفخرة البناء).</p>
+                            <ul class="list-disc list-inside text-slate-700 text-[13px] space-y-1">
+                                <li><strong>تصاميم راقية واستثنائية:</strong> أبدعت في تصميم أضخم المشاريع السكنية الفخمة من واجهات معمارية (كلاسيكية ومودرن) ومساحات داخلية (Interior Design) فائقة الجمال.</li>
+                                <li><strong>دقة متناهية (High Detailing):</strong> قدرة مذهلة على إخراج المخططات والتفاصيل المعمارية المعقدة (Exterior & Landscape) لضمان تنفيذ مثالي للمشاريع على أرض الواقع.</li>
+                                <li><strong>احتراف الإظهار المعماري:</strong> خبرة عميقة واحترافية عالية في استغلال برامج (3ds Max, AutoCAD, Photoshop) لتحويل الخيالات الهندسية إلى لقطات واقعية ساحرة.</li>
+                            </ul>
+                            <p class="text-green-700 font-bold mt-2"><i class="fas fa-magic text-amber-500 ml-1"></i> ستنقل لك أسرار الإبداع والسرعة في التصميم والإظهار لتكون لمستك المعمارية لا تُنافس!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action & Footer -->
+    <section class="py-20 hero-pattern text-white text-center border-t-4 border-amber-500">
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl font-bold mb-6">استثمر في مهارتك اليوم، لتقود مشاريع الغد</h2>
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">المقاعد محدودة لضمان جودة التدريب. احجز مقعدك الآن وابدأ رحلتك الاحترافية.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://wa.me/9647737594034" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition-all flex items-center gap-3 w-full sm:w-auto justify-center text-lg md:text-xl transform hover:scale-105">
+                    <i class="fab fa-whatsapp text-3xl"></i>
+                    للاستفسار والاشتراك (واتساب)
+                </a>
+            </div>
+            
+            <div class="mt-8">
+                <p class="text-2xl font-black text-amber-400 tracking-wider" dir="ltr">0773 759 4034</p>
+            </div>
+
+            <div class="mt-12 text-slate-400 text-sm border-t border-slate-700/50 pt-8 flex flex-col md:flex-row justify-between items-center max-w-4xl mx-auto">
+                <p class="mb-4 md:mb-0"><i class="fas fa-map-marker-alt ml-1 text-red-500"></i> موقع التدريب الحضوري: 
+                    <a href="https://maps.app.goo.gl/3A5u8g8Q9m1vE5N97" target="_blank" class="hover:text-amber-400 transition-colors">بغداد - الجادرية - شركة نِتاج</a>
+                </p>
+                <p>&copy; 2026 جميع الحقوق محفوظة للكورس الهندسي الشامل.</p>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-slate-900/80 z-0"></div>
+    </section>
+
+</body>
+</html>
